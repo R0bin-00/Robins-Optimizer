@@ -143,33 +143,24 @@ The first start can take a few seconds. The program unpacks itself and Windows s
 Some antivirus programs (on VirusTotal around **6 of 68**) flag `Robins-Optimizer.exe` as something like `Trojan.Python` or `malicious_confidence`. **These are false positives.**
 
 Why it happens:
-- The .exe is built with **PyInstaller**, which packs Python and the script into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
+- The .exe is packed with **PyInstaller**, which bundles Python and the program into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
 - The app is **not code-signed**, because a signing certificate costs several hundred euros a year.
 - An optimizer **asks for admin rights and changes registry values, services and scheduled tasks**. Heuristics treat that as "suspicious behavior", even though that's exactly what the tool is supposed to do.
 
 What you can do:
-- **Read the code.** The complete source is in this repo (`windows_optimizer_en.py`). There's no obfuscation, and the updater only downloads from GitHub releases of this repo.
-- **Run it from source** or **build the .exe yourself** (see below). Then you know exactly what's inside.
+- **Only download from the official [Releases page](https://github.com/R0bin-00/Robins-Optimizer/releases/latest).** The built-in updater also only downloads from there and checks the SHA-256 hash.
 - **Check the scan yourself:** [VirusTotal report](https://www.virustotal.com/gui/file/1a2ce15a3c89276381fb3880d0a11e362153bc581f7590cf4e9619df19069bad). Every new build has a different hash, so the link always belongs to one specific release.
 - **Windows SmartScreen** ("Windows protected your PC"): click **More info → Run anyway**.
+- **Questions?** Ask on [Discord](https://discord.gg/QW6yr9AH9H).
 
 ## Requirements
 
 - Windows 10 / 11 (64-bit)
 - Administrator rights for most tweaks (the app asks for them on start)
-- Python 3.10+ (only when running from source)
-
-```bat
-git clone https://github.com/pyinstaller/pyinstaller
-cd pyinstaller\bootloader
-python ./waf distclean all
-cd ..
-pip install .
-```
 
 ## Self-update
 
-The app checks the latest release of `GITHUB_REPO` (set in the script). Attach `Robins-Optimizer.exe` (and optionally the `.py`) to the release and use a tag that is higher than `APP_VERSION`.
+The app checks the latest release of this repository on GitHub and offers to update itself. Downloads come from GitHub releases only and are verified with SHA-256 before they are installed.
 
 ## More from me
 
@@ -179,8 +170,10 @@ The app checks the latest release of `GITHUB_REPO` (set in the script). Attach `
 
 ## Disclaimer
 
-This tool changes system settings. Create a restore point first (Backup & Undo). Disabling Defender or services lowers security, and apps or features you remove can't be brought back with Undo. Use at your own risk.
+This tool changes system settings. Create a restore point first (Backup & Undo). Disabling Defender or services lowers security, and apps or features you remove can't be brought back with Undo. Use at your own risk. The software is provided "as is", without warranty of any kind.
 
 ## License
 
 Copyright (c) 2026 R0bin-00. All rights reserved.
+
+Røbin's Optimizer is **proprietary, closed-source software**. The source code is private and not part of this repository. You may download and run the official release for your own use. You may **not** copy, modify, decompile, reverse engineer, repackage, redistribute or resell the program or any part of it without written permission from the author.
