@@ -17,13 +17,14 @@
 
 ---
 
-## What's new in 2.0
+## What's new in 2.2
 
-- **Completely redesigned UI**: new dark look, cleaner layout, smooth page and sidebar animations
-- **Fully in English**
-- **More tweaks** in every category, including more power-saving features that can be turned off
-- **YouTube & Discord buttons** in the top right corner
-- **Spotify Controller spotlight** on the Overview. You can close it and bring it back anytime with the icon in the top right
+- **Repair tab**: fix Windows problems (system files, Windows Update, network, apps, disk and more), including DISM component store repair
+- **BIOS & Firmware tab**: check your firmware settings, restart straight into the BIOS/UEFI and optimize boot and power settings on the Windows side
+- **Input Delay tab**: tweaks that reduce input lag, including key repeat delay and rate, 1:1 mouse and no USB power saving
+- **More apps in the installer**: Battle.net, AnyDesk, NVIDIA Control Panel, Python 3.13, GitHub Desktop, Sucrose Wallpaper Engine and Windhawk
+- **Cleanup**: new **Select all** button, and the Windows component store is now at the very top of the list
+- **Overview**: shows your PC specs at a glance (Windows, CPU, RAM, GPU and storage)
 
 ## Highlights
 
@@ -36,6 +37,7 @@
 ## Features
 
 ### Overview
+- **Your PC**: Windows version and build, CPU, RAM, GPU and storage at a glance.
 - **Performance profile**: Game Mode on, Game Bar/DVR off, lean visual effects, 1:1 mouse, Delivery Optimization off, multimedia scheduler, Ultimate Performance power plan.
 - **Clean system** shortcut.
 - **Apply all recommended** or **apply all tweaks**. Defender is never part of "all".
@@ -74,6 +76,9 @@ Each category has an **"Apply recommended"** button. Tweak types include registr
 - **USB power management**: block or allow "turn off this device to save power" for all USB devices (or root hubs only), with **Restore original**.
 - Extra performance switches.
 
+### Input Delay
+Mouse and keyboard tweaks for less input lag: fast key repeat (delay and rate of your choice), 1:1 mouse and no USB power saving.
+
 ### Apps & Overlays
 Debloat options for **Discord**, **Steam** and **Spotify**. Everything is optional and most of it is reversible:
 - Disable autostart (the entry is switched off, not deleted)
@@ -91,7 +96,7 @@ Debloat options for **Discord**, **Steam** and **Spotify**. Everything is option
 - Latency tweaks (e.g. Nagle)
 
 ### Cleanup
-Scans first, then removes only what you tick: user/Windows temp, Windows Update download cache, Delivery Optimization cache, error reports and crash dumps, log files, thumbnail cache, GPU shader caches (NVIDIA / AMD / Intel / DirectX), browser caches (Chrome, Edge, Brave, Vivaldi, Firefox), Recycle Bin. It also offers WinSxS component store cleanup. Documents, passwords, cookies and history are never touched.
+Scans first, then removes only what you tick. Use **Select all** to tick everything with one click. The list starts with the **Windows component store (WinSxS)**, followed by user/Windows temp, Windows Update download cache, Delivery Optimization cache, error reports and crash dumps, log files, thumbnail cache, GPU shader caches (NVIDIA / AMD / Intel / DirectX), browser caches (Chrome, Edge, Brave, Vivaldi, Firefox) and the Recycle Bin. Documents, passwords, cookies and history are never touched.
 
 ### System & Disk
 - Live CPU / RAM load and uptime
@@ -99,23 +104,43 @@ Scans first, then removes only what you tick: user/Windows temp, Windows Update 
 - Biggest memory users: end a program with one click (system processes and this app are protected)
 - Memory & storage tweaks
 
+### Repair
+Fix common Windows problems in one place: system files, Windows Update, network, apps, disk and more. Includes DISM repair of the Windows component store.
+
+### BIOS & Firmware
+- Shows the state of important firmware settings (e.g. virtualization, TPM, memory speed)
+- **Restart into BIOS / UEFI** with one click
+- Optimizes the Windows side of boot and power settings
+
 ### Autostart
 Lists startup entries and turns them on or off the same way Task Manager does (StartupApproved). Nothing is deleted.
 
 ### Installer (winget)
-One-click multi-install of current versions: Discord, Steam, Spotify, Epic Games Launcher, Brave, Malwarebytes, Proton VPN, Revo Uninstaller, 7-Zip, PowerToys, HWiNFO, WhoCrashed, Rufus, OCCT, OBS Studio, NVCleanstall, Visual Studio Code.
+One-click multi-install of current versions, sorted by category:
+
+| Category | Apps |
+|---|---|
+| Games & Communication | Discord, Steam, Spotify, Epic Games Launcher, Battle.net |
+| Browser & Security | Brave, Malwarebytes, Proton VPN |
+| Tools | Revo Uninstaller, 7-Zip, PowerToys, HWiNFO, WhoCrashed, Rufus, OCCT, OBS Studio, NVCleanstall, AnyDesk, NVIDIA Control Panel |
+| Development | Visual Studio Code, Python 3.13, GitHub Desktop |
+| Customization | Sucrose Wallpaper Engine, Windhawk |
 
 ### Utilities
-Quick access to Task Manager, Device Manager, Disk Management, Services, Resource Monitor, System Information, Disk Cleanup and Windows Update / Startup settings. Also includes handy terminal commands (flush DNS, IP config, ping, `sfc /scannow`, DISM repair), PowerShell snippets and useful download links.
+Quick access to Task Manager, Device Manager, Disk Management, Services, Resource Monitor, System Information, Disk Cleanup and Windows Update / Startup settings. Also includes handy terminal commands (flush DNS, IP config, ping, `sfc /scannow`, DISM repair), PowerShell snippets and useful download links. Snippets that download external scripts are only run when you click them.
 
 ### Backup & Undo
 - Create a Windows **restore point**
 - **Reset all tweaks** to the backed-up original values
 - Backups are stored in `%APPDATA%\WindowsOptimizerPro`
 
+## ⏳ First start
+
+The first start can take a few seconds. The program unpacks itself and Windows scans the file before it opens, so please be patient and don't start it multiple times. Later starts are usually faster.
+
 ## ⚠️ Antivirus warnings (false positives)
 
-Some antivirus programs (on VirusTotal around **5 of 67**) flag `Robins-Optimizer.exe` as something like `Trojan.Python` or `malicious_confidence`. **These are false positives.**
+Some antivirus programs (on VirusTotal around **6 of 68**) flag `Robins-Optimizer.exe` as something like `Trojan.Python` or `malicious_confidence`. **These are false positives.**
 
 Why it happens:
 - The .exe is built with **PyInstaller**, which packs Python and the script into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
@@ -123,9 +148,9 @@ Why it happens:
 - An optimizer **asks for admin rights and changes registry values, services and scheduled tasks**. Heuristics treat that as "suspicious behavior", even though that's exactly what the tool is supposed to do.
 
 What you can do:
-- **Read the code.** The complete source is in this repo (`windows_optimizer_en.py`). There's no obfuscation and no hidden downloads, and the updater only downloads from GitHub releases of this repo.
+- **Read the code.** The complete source is in this repo (`windows_optimizer_en.py`). There's no obfuscation, and the updater only downloads from GitHub releases of this repo.
 - **Run it from source** or **build the .exe yourself** (see below). Then you know exactly what's inside.
-- **Check the scan yourself:** [VirusTotal report](https://www.virustotal.com/gui/file/c55a376e841f28580633485c7bf263a9a94aad0533cb75bcdc3dc9c4bec308ac). Every new build has a different hash, so the link always belongs to one specific release.
+- **Check the scan yourself:** [VirusTotal report](https://www.virustotal.com/gui/file/1a2ce15a3c89276381fb3880d0a11e362153bc581f7590cf4e9619df19069bad). Every new build has a different hash, so the link always belongs to one specific release.
 - **Windows SmartScreen** ("Windows protected your PC"): click **More info → Run anyway**.
 
 ## Requirements
@@ -149,10 +174,20 @@ Put `windows_optimizer_en.py` and `app.ico` in one folder, open a terminal **in 
 
 ```bat
 pip install customtkinter pillow pyinstaller
-pyinstaller --onefile --noconsole --name "Robins-Optimizer" --icon "app.ico" --add-data "app.ico;." --collect-all customtkinter --uac-admin windows_optimizer_en.py
+pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --noupx --name "Robins-Optimizer" --icon "app.ico" --add-data "app.ico;." --collect-all customtkinter windows_optimizer_en.py
 ```
 
 The result is `dist\Robins-Optimizer.exe`: one file, no Python needed, with the icon on the exe and in the taskbar.
+
+The official release is built with a **self-compiled PyInstaller bootloader**, which noticeably reduces antivirus false positives. A normal `pip install pyinstaller` works too, but its prebuilt bootloader is better known to scanners. To compile it yourself you need the Visual Studio Build Tools (C++ workload):
+
+```bat
+git clone https://github.com/pyinstaller/pyinstaller
+cd pyinstaller\bootloader
+python ./waf distclean all
+cd ..
+pip install .
+```
 
 ## Self-update
 
