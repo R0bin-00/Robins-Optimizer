@@ -159,17 +159,6 @@ What you can do:
 - Administrator rights for most tweaks (the app asks for them on start)
 - Python 3.10+ (only when running from source)
 
-## Run from source
-
-```bat
-pip install customtkinter pillow
-python windows_optimizer_en.py
-```
-
-Keep `app.ico` in the same folder as the script.
-
-The official release is built with a **self-compiled PyInstaller bootloader**, which noticeably reduces antivirus false positives. A normal `pip install pyinstaller` works too, but its prebuilt bootloader is better known to scanners. To compile it yourself you need the Visual Studio Build Tools (C++ workload):
-
 ```bat
 git clone https://github.com/pyinstaller/pyinstaller
 cd pyinstaller\bootloader
