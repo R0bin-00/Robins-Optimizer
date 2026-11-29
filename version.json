@@ -1,27 +1,7 @@
 {
   "name": "Røbin's Optimizer",
-  "version": "2.1",
-  "tag": "v2.1",
-  "release_date": "2026-11-28",
-  "repository": "R0bin-00/Robins-Optimizer",
-  "release_url": "https://github.com/R0bin-00/Robins-Optimizer/releases/latest",
-  "files": {
-    "exe": "Robins-Optimizer.exe",
-    "py": "windows_optimizer_en.py"
-  },
-  "requires": {
-    "os": "Windows 10 / 11",
-    "admin": true,
-    "python_packages": [
-      "customtkinter",
-      "pillow"
-    ]
-  },
-  "changes": [
-    "New: Windows Apps tab - uninstall and reinstall 56 built-in Windows apps with original logos",
-    "New: Windows Settings tab - 79 switches for background activity, telemetry and permissions",
-    "New: Windows restore point before bulk changes",
-    "Much faster startup",
-    "Safer tweaks: 9 conflicting tweaks fixed, undo restores the real Windows original"
-  ]
+  "version": "2.3",
+  "released": "2026-11-29",
+  "download": "https://github.com/R0bin-00/Robins-Optimizer/releases/latest",
+  "notes": "New Repair, BIOS & Firmware and Input Delay tabs, more apps in the installer, select-all in Cleanup and system specs on the Overview."
 }
