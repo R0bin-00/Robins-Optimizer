@@ -168,17 +168,6 @@ python windows_optimizer_en.py
 
 Keep `app.ico` in the same folder as the script.
 
-## Build a single .exe
-
-Put `windows_optimizer_en.py` and `app.ico` in one folder, open a terminal **in that folder** and run:
-
-```bat
-pip install customtkinter pillow pyinstaller
-pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --noupx --name "Robins-Optimizer" --icon "app.ico" --add-data "app.ico;." --collect-all customtkinter windows_optimizer_en.py
-```
-
-The result is `dist\Robins-Optimizer.exe`: one file, no Python needed, with the icon on the exe and in the taskbar.
-
 The official release is built with a **self-compiled PyInstaller bootloader**, which noticeably reduces antivirus false positives. A normal `pip install pyinstaller` works too, but its prebuilt bootloader is better known to scanners. To compile it yourself you need the Visual Studio Build Tools (C++ workload):
 
 ```bat
