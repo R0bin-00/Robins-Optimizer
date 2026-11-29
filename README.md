@@ -176,4 +176,3 @@ This tool changes system settings. Create a restore point first (Backup & Undo).
 
 Copyright (c) 2026 R0bin-00. All rights reserved.
 
-Røbin's Optimizer is **proprietary, closed-source software**. The source code is private and not part of this repository. You may download and run the official release for your own use. You may **not** copy, modify, decompile, reverse engineer, repackage, redistribute or resell the program or any part of it without written permission from the author.
