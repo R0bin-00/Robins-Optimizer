@@ -26,7 +26,7 @@
 - **Windows Settings tab**: switch off app permissions, background activity, telemetry and other things that cost performance
 - **Customize tab**: power details, theme, Start menu, updates, context menu, region and sound
 
-## What's new in 2.3
+## What's new in 2.2
 
 - **Repair tab**: fix Windows problems (system files, Windows Update, network, apps, disk and more), including DISM component store repair
 - **BIOS & Firmware tab**: check your firmware settings, restart straight into the BIOS/UEFI and optimize boot and power settings on the Windows side
@@ -163,7 +163,7 @@ The first start can take a few seconds. The program unpacks itself and Windows s
 
 ## ⚠️ Antivirus warnings (false positives)
 
-Some antivirus programs flag `Robins-Optimizer.exe` as malware. **These are false positives.** I report them to the vendors, and **Kaspersky has already confirmed the false positive and is removing the detection.** Detections can change from build to build.
+Some antivirus programs flag `Robins-Optimizer.exe` as malware. **I believe these are false positives** (see below for why), and I report them to the vendors. **Kaspersky has already confirmed an earlier detection as a false positive and is removing it**, but newer builds can be flagged again. Detections change from build to build.
 
 Why it happens:
 - The .exe is packed with **PyInstaller**, which bundles Python and the program into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
@@ -173,7 +173,8 @@ Why it happens:
 
 What you can do:
 - **Only download from the official [Releases page](https://github.com/R0bin-00/Robins-Optimizer/releases/latest).** The built-in updater also only downloads from there.
-- **Check the scan yourself:** upload the file you downloaded to [VirusTotal](https://www.virustotal.com) and compare its SHA-256 hash with the one in the release notes.
+- **Check the scan yourself:** the [VirusTotal report for version 2.3](https://www.virustotal.com/gui/file/cb4dc55d14c2a60842d1d413ac175b059c2d2bc8f0224b13ca7af7402acb8891) is linked here. At release time **6 of 69 engines** flagged it (Arctic Wolf, Bkav Pro, CrowdStrike Falcon, Huorong, Kaspersky and SecureAge), mostly with generic "heuristic" or "Python" labels. Engines such as Avast, AVG, Avira, BitDefender and ClamAV showed nothing. Every new build has a different hash, so this link belongs to this one release.
+- **Verify your download:** the SHA-256 of the 2.3 `Robins-Optimizer.exe` is `cb4dc55d14c2a60842d1d413ac175b059c2d2bc8f0224b13ca7af7402acb8891`. You can compare it with `certutil -hashfile Robins-Optimizer.exe SHA256` in a command prompt. GitHub also shows the same hash next to the file in the release assets.
 - **Windows SmartScreen** ("Windows protected your PC"): click **More info → Run anyway**.
 - **Questions?** Ask on [Discord](https://discord.gg/QW6yr9AH9H).
 
