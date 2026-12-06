@@ -26,7 +26,7 @@
 - **Windows Settings tab**: switch off app permissions, background activity, telemetry and other things that cost performance
 - **Customize tab**: power details, theme, Start menu, updates, context menu, region and sound
 
-## What's new in 2.2
+## What's new in 2.3
 
 - **Repair tab**: fix Windows problems (system files, Windows Update, network, apps, disk and more), including DISM component store repair
 - **BIOS & Firmware tab**: check your firmware settings, restart straight into the BIOS/UEFI and optimize boot and power settings on the Windows side
