@@ -17,6 +17,13 @@
 
 ---
 
+## What's new in 2.3
+
+- **Windows ISO tab**: download Windows 11 Home or Pro straight from Microsoft's servers (via UUP dump) and build the ISO on your PC
+- **Windows Apps tab**: uninstall preinstalled apps with a tick, or bring removed apps back with *Install selected*
+- **Windows Settings tab**: switch off app permissions, background activity, telemetry and other things that cost performance
+- **Customize tab**: power details, theme, Start menu, updates, context menu, region and sound
+
 ## What's new in 2.2
 
 - **Repair tab**: fix Windows problems (system files, Windows Update, network, apps, disk and more), including DISM component store repair
@@ -96,13 +103,25 @@ Debloat options for **Discord**, **Steam** and **Spotify**. Everything is option
 - Latency tweaks (e.g. Nagle)
 
 ### Cleanup
-Scans first, then removes only what you tick. Use **Select all** to tick everything with one click. The list starts with the **Windows component store (WinSxS)**, followed by user/Windows temp, Windows Update download cache, Delivery Optimization cache, error reports and crash dumps, log files, thumbnail cache, GPU shader caches (NVIDIA / AMD / Intel / DirectX), browser caches (Chrome, Edge, Brave, Vivaldi, Firefox) and the Recycle Bin. Documents, passwords, cookies and history are never touched.
+Scans first, then removes only what you tick. Use **Select all** to tick everything in the list with one click. The **Windows component store (WinSxS)** has its own cleanup button at the very top. The list below covers user/Windows temp, Windows Update download cache, Delivery Optimization cache, error reports and crash dumps, log files, thumbnail cache, GPU shader caches (NVIDIA / AMD / Intel / DirectX), browser caches (Chrome, Edge, Brave, Vivaldi, Firefox) and the Recycle Bin. Documents, passwords, cookies and history are never touched.
 
 ### System & Disk
 - Live CPU / RAM load and uptime
 - Drive overview, SSD/HDD detection, TRIM status + enable TRIM, optimize drives
 - Biggest memory users: end a program with one click (system processes and this app are protected)
 - Memory & storage tweaks
+
+### Windows Settings
+Switches off app permissions, background activity, telemetry and other things that cost performance, all in one place and each one reversible.
+
+### Customize
+Power details, theme, Start menu, updates, context menu, region and sound.
+
+### Windows Apps
+Shows the apps installed on your PC. Tick the ones you want to uninstall, or tick removed apps and press **Install selected** to get them back.
+
+### Windows ISO
+Downloads Windows 11 Home or Pro directly from Microsoft's servers (using the public [UUP dump](https://uupdump.net) service) and builds the ISO on your PC. The tab fetches a small download script from uupdump.net, which runs in a console window **only after you start it**.
 
 ### Repair
 Fix common Windows problems in one place: system files, Windows Update, network, apps, disk and more. Includes DISM repair of the Windows component store.
@@ -140,7 +159,7 @@ The first start can take a few seconds. The program unpacks itself and Windows s
 
 ## ⚠️ Antivirus warnings (false positives)
 
-Some antivirus programs (on VirusTotal around **6 of 68**) flag `Robins-Optimizer.exe` as something like `Trojan.Python` or `malicious_confidence`. **These are false positives.**
+Some antivirus programs flag `Robins-Optimizer.exe` as malware. **These are false positives.** I report them to the vendors, and **Kaspersky has already confirmed the false positive and is removing the detection.** Detections can change from build to build.
 
 Why it happens:
 - The .exe is packed with **PyInstaller**, which bundles Python and the program into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
@@ -149,7 +168,7 @@ Why it happens:
 
 What you can do:
 - **Only download from the official [Releases page](https://github.com/R0bin-00/Robins-Optimizer/releases/latest).** The built-in updater also only downloads from there and checks the SHA-256 hash.
-- **Check the scan yourself:** [VirusTotal report](https://www.virustotal.com/gui/file/1a2ce15a3c89276381fb3880d0a11e362153bc581f7590cf4e9619df19069bad). Every new build has a different hash, so the link always belongs to one specific release.
+- **Check the scan yourself:** [VirusTotal report](https://www.virustotal.com/gui/file/HIER_VOLLEN_SHA256_HASH_EINSETZEN). Every new build has a different hash, so the link always belongs to one specific release.
 - **Windows SmartScreen** ("Windows protected your PC"): click **More info → Run anyway**.
 - **Questions?** Ask on [Discord](https://discord.gg/QW6yr9AH9H).
 
@@ -175,4 +194,3 @@ This tool changes system settings. Create a restore point first (Backup & Undo).
 ## License
 
 Copyright (c) 2026 R0bin-00. All rights reserved.
-
