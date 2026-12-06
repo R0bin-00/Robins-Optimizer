@@ -1,3 +1,8 @@
+# Source code stays private
+windows_optimizer_en.py
+*.py
+app.ico
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
