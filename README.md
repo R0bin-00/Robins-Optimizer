@@ -200,4 +200,4 @@ This tool changes system settings. Create a restore point first (Backup & Undo).
 
 ## License
 
-Copyright (c) 2026 R0bin-00. All rights reserved. The source code is not published.
+Copyright (c) 2026 R0bin-00. All rights reserved.
