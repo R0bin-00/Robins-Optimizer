@@ -1,7 +1,7 @@
 {
   "name": "Røbin's Optimizer",
   "version": "2.3",
-  "released": "2026-11-29",
+  "released": "2026-12-06",
   "download": "https://github.com/R0bin-00/Robins-Optimizer/releases/latest",
-  "notes": "New Repair, BIOS & Firmware and Input Delay tabs, more apps in the installer, select-all in Cleanup and system specs on the Overview."
+  "notes": "New Windows ISO, Repair and Customize tabs, redesigned Overview and a Laptop profile."
 }
