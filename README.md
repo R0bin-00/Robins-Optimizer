@@ -163,7 +163,7 @@ The first start can take a few seconds. The program unpacks itself and Windows s
 
 ## ⚠️ Antivirus warnings (false positives)
 
-Some antivirus programs flag `Robins-Optimizer.exe` as malware. **I believe these are false positives** (see below for why), and I report them to the vendors. **Kaspersky has already confirmed an earlier detection as a false positive and is removing it**, but newer builds can be flagged again. Detections change from build to build.
+Some antivirus programs flag `Robins-Optimizer.exe` as malware. **These are false positives** (see below for why), and I report them to the vendors. **Kaspersky has already confirmed an earlier detection as a false positive and is removing it**, but newer builds can be flagged again. Detections change from build to build.
 
 Why it happens:
 - The .exe is packed with **PyInstaller**, which bundles Python and the program into one file that unpacks itself when it starts. Malware uses the same packer, so some scanners flag *every* PyInstaller file.
